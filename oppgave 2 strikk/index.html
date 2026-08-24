@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Strikk</title>
+</head>
+<body>
+
+<canvas id="myCanvas" width="600" height="600" style="border:1px solid #d3d3d3;">
+</canvas>
+
+<script type="text/javascript">
+    let c = document.getElementById("myCanvas"); //c er ref til canvas elementet. 
+    let ctx = c.getContext("2d"); //ctx betyr graphics Context. Er "penselen og malingen". det som brukes til å tegne i canvaset. 
+
+    // ctx-objektet gir deg så muligheter for å tegne på canvaset
+
+    //state. variablene som beskriver programmets tilstand. 
+    let circleX = 300; // cricleC/Y der sirkelen befinner seg, alt relatert,  leser av disse. 
+    let circleY = 300;
+    let isDragging = false; //boolsk bryter, true/false. Dette svarer på om brukeren drar i strikket eller ikke. uten denne ville ikke mousemove vite om strikket skal flyttes eller ikke. 
+    let grabRadius = 5; //bestemmer hvor mange piksler unna senteret cursor kan være når du treffer sirkelen. 
+
+    function draw() {
+        ctx.clearRect(0,0, c.width, c.height); //visker ut hele canvaset først. deretter tegnes canvaset me faste tall. 
+         ctx.beginPath();
+    
+    ctx.rect(150, 150, 300, 300);
+    ctx.fillStyle = "Red";
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(circleX, circleY);
+    ctx.lineTo(150, 300);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(circleX, circleY);
+    ctx.lineTo(450, 300);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(circleX, circleY, 5, 0, Math.PI * 2);
+    ctx.stroke();
+    }
+
+    draw()
+    
+    c.addEventListener("mousemove", function (e){ //styrer cursor og draget. kjører alltid så lenge cursor beveges på canvas. 
+        let mouseX = e.clientX - c.offsetLeft;
+        let mouseY = e.clientY - c.offsetTop;
+
+        let dx = mouseX - circleX;
+        let dy = mouseY - circleY;
+        let distance = Math.sqrt(dx*dx + dy*dy); //pytagoras
+
+        if (distance < grabRadius){ //visuell tilbakemelding. endrer cursor form når bruker holder over sirkelen
+            c.style.cursor = "pointer";
+        } else {
+            c.style.cursor = "auto";
+        }
+
+        if (isDragging) { //selve "strekk" effekten til strikket. Funker bare når bruker trykker ned på sirkelen. kun hvis isDraggin = true. deretter kalles draw() for å visualisere endringen. 
+            circleX = mouseX;
+            circleY = mouseY;
+            draw();
+        }
+    });
+
+    c.addEventListener("mousedown", function (e){ //griper strikket når bruker presser ned knappen. 
+        let mouseX = e.clientX - c.offsetLeft;
+        let mouseY = e.clientY - c.offsetTop;
+
+        let dx = mouseX - circleX;
+        let dy = mouseY - circleY;
+
+        let distance = Math.sqrt(dx*dx + dy*dy);
+
+        if (distance < grabRadius){
+            isDragging = true;
+        }
+    });
+
+    c.addEventListener("mouseup", function (e){ //slipper strikket og resetter når bruker slipper knappen. settes til false. 
+        isDragging = false;
+
+        circleX = 300;
+        circleY = 300;
+        draw();
+    });
+
+</script>
+</body>
+</html>

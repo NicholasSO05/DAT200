@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hus</title>
+</head>
+<body>
+
+<canvas id="myCanvas" width="600" height="600" style="border:1px solid #d3d3d3;">
+</canvas>
+
+<script type="text/javascript">
+    let c = document.getElementById("myCanvas");
+    let ctx = c.getContext("2d");
+
+    // ctx-objektet gir deg så muligheter for å tegne på canvaset
+    ctx.beginPath();
+    ctx.rect(0, 320, 600, 280);
+    ctx.fillStyle = "lightGreen";
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(0, 80);
+    ctx.lineTo(120, 150);
+    ctx.lineTo(300, 90);
+    ctx.lineTo(480, 180);
+    ctx.lineTo(600, 160);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.rect(150, 300, 300, 250);
+    ctx.fillStyle = "pink";
+    ctx.fill();
+    ctx.strokeStyle = "black";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(120, 300);
+    ctx.lineTo(300, 200);
+    ctx.lineTo(480, 300);
+    ctx.closePath();
+    ctx.fillStyle = "purple";
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.rect(200, 350, 100, 200);
+    ctx.fillStyle = "grey";
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.rect(325, 350, 100, 110);
+    ctx.fillStyle = "white";
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(280, 450, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "yellow";
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(125, 60, 30, 0, Math.PI * 2);
+    ctx.fillStyle = "yellow";
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = "16px Arial";
+    ctx.fillStyle= "black";
+    ctx.fillText("Nicholas Sandvik Olsen", 10, 590);
+
+</script>
+</body>
+</html>
